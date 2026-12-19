@@ -22,6 +22,7 @@ export default function Home() {
             <Link
               key={page.name}
               href={page.href}
+              target="_blank"
               className="rounded bg-accent px-5 py-2.5 text-sm uppercase tracking-wide text-accent-foreground transition hover:opacity-90"
             >
               {page.name}
@@ -38,7 +39,12 @@ export default function Home() {
                 ·
               </span>
             )}
-            <a href={link.href} className="hover:text-accent hover:underline">
+            <a
+              href={link.href}
+              target={link.href.startsWith("https:") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              className="hover:text-accent hover:underline"
+            >
               {link.name}
             </a>
           </span>

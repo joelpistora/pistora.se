@@ -29,6 +29,8 @@ export default function Hub() {
             <a
               key={app.name}
               href={app.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="last:odd:col-span-2 rounded border border-foreground/20 px-2 py-4 text-sm uppercase tracking-wide transition hover:bg-foreground/10"
             >
               {app.name}
