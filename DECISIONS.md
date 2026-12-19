@@ -663,3 +663,6 @@ future option, see `infra/ci-cd.md`).
   the front page through `web.config`, because the deploy never deletes the old
   pages on the server.
 - **CI:** API tests, API build and `NEXT_PUBLIC_API_BASE` are gone.
+- **Links page** (same day): capitalpidesign.se, Öltorget and Blog moved from the
+  front page to `/links`, behind a second filled button. `joel.pistora.se` is now
+  linked in the front page's footer, between the two email addresses.

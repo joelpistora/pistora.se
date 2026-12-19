@@ -12,7 +12,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What lives where
 
 - **`pistora.se`** (this repo, `apps/web`): public static pages. The front page
-  links to the **PI hub** (`/hub`), which links to the apps on the Raspberry Pi.
+  has two buttons: the **PI hub** (`/hub`), which links to the apps on the
+  Raspberry Pi, and **Links** (`/links`), which links to other sites.
   No login, no API, no data.
 - **The Raspberry Pi apps** (`photos.`, `status.`, `adblock.`, `led.`,
   `docker.`, `files.`, `auth.pistora.se`): the separate repo **`pistora-homelab`**,
@@ -40,9 +41,10 @@ Run from the repo root (npm workspaces).
 
 - **`apps/web`**: Next.js 15 App Router (React 19, TS, Tailwind v4), exported as
   a static site (`output: "export"`, `trailingSlash: true`).
-  - `src/app/page.tsx`: front page (PI hub button + external links).
+  - `src/app/page.tsx`: front page (PI hub and Links buttons, footer).
   - `src/app/hub/page.tsx`: the PI hub. **To add or change an app button, edit
     the `apps` list there.**
+  - `src/app/links/page.tsx`: links to other sites (the `links` list there).
   - `src/app/layout.tsx`: fonts (Big Shoulders for uppercase headings, JetBrains
     Mono for everything else), theme colour, `HomeButton` (top-left house icon,
     hidden on `/`).

@@ -1,71 +1,49 @@
 import Link from "next/link";
 
+const pages = [
+  { name: "PI hub", href: "/hub" },
+  { name: "Links", href: "/links" },
+];
+
+const footer = [
+  { name: "joel@pistora.se", href: "mailto:joel@pistora.se" },
+  { name: "joel.pistora.se", href: "https://joel.pistora.se" },
+  { name: "nils@pistora.se", href: "mailto:nils@pistora.se" },
+];
+
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center p-8 text-center">
-      <div className="flex flex-1 flex-col items-center justify-center gap-20">
+      <div className="flex w-full flex-1 flex-col items-center justify-center gap-20">
         <h1 className="text-5xl">Pistora.se</h1>
 
-        <div className="flex w-full max-w-xs flex-col gap-3">
-          <Link
-            href="/hub"
-            className="rounded bg-accent px-5 py-2.5 text-sm uppercase tracking-wide text-accent-foreground transition hover:opacity-90"
-          >
-            PI hub
-          </Link>
-
-          <div className="grid grid-cols-2 gap-3">
-            <a
-              href="https://capitalpidesign.se/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded border border-foreground/20 px-2 py-2.5 text-xs uppercase tracking-wide transition hover:bg-foreground/10"
+        <nav aria-label="Pages" className="flex w-full max-w-xs flex-col gap-3">
+          {pages.map((page) => (
+            <Link
+              key={page.name}
+              href={page.href}
+              className="rounded bg-accent px-5 py-2.5 text-sm uppercase tracking-wide text-accent-foreground transition hover:opacity-90"
             >
-              capitalpidesign.se
-            </a>
-
-            <a
-              href="https://oltorget.nu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded border border-foreground/20 px-2 py-2.5 text-xs uppercase tracking-wide transition hover:bg-foreground/10"
-            >
-              Öltorget
-            </a>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <a
-              href="https://pistora.wordpress.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded border border-foreground/20 px-2 py-2.5 text-xs uppercase tracking-wide transition hover:bg-foreground/10"
-            >
-              Blog
-            </a>
-
-            {/* joel.pistora.se — Phase 6, not built yet; link ships ahead of it. */}
-            <a
-              href="https://joel.pistora.se"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded border border-foreground/20 px-2 py-2.5 text-xs uppercase tracking-wide transition hover:bg-foreground/10"
-            >
-              Joel
-            </a>
-          </div>
-        </div>
+              {page.name}
+            </Link>
+          ))}
+        </nav>
       </div>
 
-      <p className="pb-4 text-sm text-foreground/60">
-        <a href="mailto:joel@pistora.se" className="hover:text-accent hover:underline">
-          joel@pistora.se
-        </a>
-        {" · "}
-        <a href="mailto:nils@pistora.se" className="hover:text-accent hover:underline">
-          nils@pistora.se
-        </a>
-      </p>
+      <footer className="flex flex-col items-center gap-x-2 gap-y-1 pb-4 text-sm text-foreground/60 sm:flex-row">
+        {footer.map((link, i) => (
+          <span key={link.name} className="flex gap-x-2">
+            {i > 0 && (
+              <span aria-hidden className="hidden sm:inline">
+                ·
+              </span>
+            )}
+            <a href={link.href} className="hover:text-accent hover:underline">
+              {link.name}
+            </a>
+          </span>
+        ))}
+      </footer>
     </main>
   );
 }
