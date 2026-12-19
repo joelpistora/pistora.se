@@ -22,7 +22,6 @@ export default function Home() {
             <Link
               key={page.name}
               href={page.href}
-              target="_blank"
               className="rounded bg-accent px-5 py-2.5 text-sm uppercase tracking-wide text-accent-foreground transition hover:opacity-90"
             >
               {page.name}

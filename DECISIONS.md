@@ -666,5 +666,5 @@ future option, see `infra/ci-cd.md`).
 - **Links page** (same day): capitalpidesign.se, Öltorget and Blog moved from the
   front page to `/links`, behind a second filled button. `joel.pistora.se` is now
   linked in the front page's footer, between the two email addresses.
-- **New tabs** (same day): every button on the site opens in a new tab,
-  including PI hub and Links on the front page.
+- **New tabs** (same day): links that leave the site open in a new tab; PI hub and
+  Links on the front page open in the same tab.
