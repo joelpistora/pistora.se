@@ -34,18 +34,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm run test:api
       - run: npm run build
-        env:
-          # CI build only; the deploy job builds again with the real value.
-          NEXT_PUBLIC_API_BASE: https://api.pistora.se
-      - run: npm run build:api
-      - name: Guard - apps/api/dist must not import "shared" at runtime
-        run: |
-          if grep -rn --include='*.js' 'from "shared"' apps/api/dist; then
-            echo "::error::apps/api/dist imports 'shared' at runtime (packages/shared is types-only)"
-            exit 1
-          fi
 
   deploy:
     name: Deploy web to Hostek
@@ -72,18 +61,8 @@ jobs:
       - run: npm ci
       - name: Build web (static export)
         run: npm run build
-        env:
-          NEXT_PUBLIC_API_BASE: https://api.pistora.se
       - name: Verify build output
         run: |
-          if grep -r "localhost:3001" apps/web/out/_next/; then
-            echo "::error::build contains localhost:3001 - NEXT_PUBLIC_API_BASE was not applied"
-            exit 1
-          fi
-          if ! grep -rq "api.pistora.se" apps/web/out/_next/; then
-            echo "::error::build does not reference api.pistora.se"
-            exit 1
-          fi
           if [ ! -f apps/web/out/web.config ]; then
             echo "::error::apps/web/out/web.config missing (should come from apps/web/public/)"
             exit 1
@@ -124,11 +103,3 @@ jobs:
           code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 https://pistora.se/ || true)
           echo "https://pistora.se/ -> HTTP $code"
           case "$code" in 2*|3*) ;; *) echo "::error::pistora.se returned HTTP $code"; exit 1 ;; esac
-      - name: Smoke check - API (warning only)
-        if: env.DRY_RUN != 'true'
-        run: |
-          # The API runs at home and is not deployed by this pipeline; it may be offline
-          # (e.g. during the Raspberry Pi move), so this never fails the deploy.
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 2 --retry-delay 5 https://api.pistora.se/health || true)
-          echo "https://api.pistora.se/health -> HTTP $code"
-          case "$code" in 2*) ;; *) echo "::warning::api.pistora.se/health returned HTTP $code (API offline or blocked?)" ;; esac

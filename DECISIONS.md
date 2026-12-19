@@ -645,3 +645,21 @@ manual deploys are refused off `main`. Secrets live in the `production`
 environment. The API is deliberately not deployed by the pipeline (home
 server, moving to a Raspberry Pi; a self-hosted runner or SSH deploy is a
 future option, see `infra/ci-cd.md`).
+
+## pistora.se becomes a link page; storage product removed (2026-12-19)
+
+- **PI hub.** The front page's "Hard Drive" button is now **PI hub** → `/hub`,
+  with buttons to Photos, Files, Status, AdGuard, LED, Docker and Admin. They go to the
+  apps' own `*.pistora.se` addresses on the Raspberry Pi. Admin = Authelia
+  (`auth.pistora.se`), the one login for those apps. `status.` is linked ahead
+  of being set up; LED is a disabled button until that app exists.
+- **The hub is public.** It is a static page on Hostek and holds only links;
+  every app has its own login on the Pi.
+- **Removed:** the file browser, login, accounts, admin pages and sharing in
+  `apps/web`, the whole `apps/api` (Fastify) and `packages/shared`. Replaced by
+  FileBrowser and Authelia in `pistora-homelab` (its decisions 13 and 21). Last
+  in git at `8534a04`.
+- **Old addresses** (`/files`, `/login`, `/admin`, `/account`, `/s`) redirect to
+  the front page through `web.config`, because the deploy never deletes the old
+  pages on the server.
+- **CI:** API tests, API build and `NEXT_PUBLIC_API_BASE` are gone.

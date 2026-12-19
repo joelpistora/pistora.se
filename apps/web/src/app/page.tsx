@@ -1,5 +1,4 @@
 import Link from "next/link";
-import ApiStatus from "@/components/ApiStatus";
 
 export default function Home() {
   return (
@@ -7,15 +6,12 @@ export default function Home() {
       <div className="flex flex-1 flex-col items-center justify-center gap-20">
         <h1 className="text-5xl">Pistora.se</h1>
 
-        <ApiStatus />
-
         <div className="flex w-full max-w-xs flex-col gap-3">
-          {/* Auth-gated: /files bounces to /login when signed out. */}
           <Link
-            href="/files"
+            href="/hub"
             className="rounded bg-accent px-5 py-2.5 text-sm uppercase tracking-wide text-accent-foreground transition hover:opacity-90"
           >
-            Hard Drive
+            PI hub
           </Link>
 
           <div className="grid grid-cols-2 gap-3">

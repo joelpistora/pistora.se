@@ -18,8 +18,3 @@ Hostek may need implicit FTPS: change `protocol` to `ftps-legacy` and set
 ## Testing
 Actions → CI / Deploy → Run workflow with `dry_run` checked (works from any
 branch), then once from `main` with it unchecked.
-
-## Future: API deploy to the Raspberry Pi (not implemented)
-Options: self-hosted runner on the Pi running `git pull && npm ci &&
-npm run build:api && systemctl restart`, or an SSH deploy job over Tailscale.
-Out of scope for the current pipeline.

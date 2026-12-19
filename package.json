@@ -3,18 +3,13 @@
   "version": "0.0.0",
   "private": true,
   "workspaces": [
-    "apps/*",
-    "packages/*"
+    "apps/web"
   ],
   "scripts": {
     "dev": "npm run dev --workspace web",
     "build": "npm run build --workspace web",
     "start": "npm run start --workspace web",
     "lint": "npm run lint --workspace web",
-    "dev:api": "npm run dev --workspace api",
-    "build:api": "npm run build --workspace api",
-    "start:api": "npm run start --workspace api",
-    "test:api": "npm run test --workspace api",
-    "typecheck": "npm run typecheck --workspace shared && npm run typecheck --workspace api && npm run typecheck --workspace web"
+    "typecheck": "npm run typecheck --workspace web"
   }
 }
