@@ -12,7 +12,7 @@ const apps: { name: string; href?: string }[] = [
   { name: "Files", href: "https://files.pistora.se" },
   { name: "Status", href: "https://status.pistora.se" },
   { name: "AdGuard", href: "https://adblock.pistora.se" },
-  { name: "LED" }, // not built yet; will be https://led.pistora.se
+  { name: "LED", href: "https://led.pistora.se" },
   { name: "Docker", href: "https://docker.pistora.se" },
   // Authelia: the one login for the apps above.
   { name: "Admin", href: "https://auth.pistora.se" },

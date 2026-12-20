@@ -652,7 +652,9 @@ future option, see `infra/ci-cd.md`).
   with buttons to Photos, Files, Status, AdGuard, LED, Docker and Admin. They go to the
   apps' own `*.pistora.se` addresses on the Raspberry Pi. Admin = Authelia
   (`auth.pistora.se`), the one login for those apps. `status.` is linked ahead
-  of being set up; LED is a disabled button until that app exists.
+  of being set up; LED was a disabled button until that app existed. **2026-12-20:**
+  LED links to `led.pistora.se`, now that the app runs on the Pi (pistora-homelab,
+  decision 56).
 - **The hub is public.** It is a static page on Hostek and holds only links;
   every app has its own login on the Pi.
 - **Removed:** the file browser, login, accounts, admin pages and sharing in
